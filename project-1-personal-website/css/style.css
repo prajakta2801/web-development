@@ -152,3 +152,132 @@ h2::after {
   border-color: #3b82f6;
   cursor: pointer;
 }
+
+/* ===================================
+   Dark Mode
+   =================================== */
+body.dark-mode {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+}
+
+/* Navbar */
+body.dark-mode .navbar {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+body.dark-mode .navbar-brand {
+  color: #f1f5f9 !important;
+}
+body.dark-mode .nav-link {
+  color: #94a3b8 !important;
+}
+body.dark-mode .nav-link:hover,
+body.dark-mode .nav-link.active {
+  color: #60a5fa !important;
+}
+
+/* All sections */
+body.dark-mode section {
+  background-color: #0f172a !important;
+}
+body.dark-mode .bg-light {
+  background-color: #1e293b !important;
+}
+
+/* Cards */
+body.dark-mode .card {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+body.dark-mode .card-title,
+body.dark-mode .card-text,
+body.dark-mode .card-body,
+body.dark-mode .card-body p,
+body.dark-mode .card-body span,
+body.dark-mode .card-body h3,
+body.dark-mode .card-body h4 {
+  color: #e2e8f0 !important;
+}
+
+/* Headings */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5 {
+  color: #f1f5f9 !important;
+}
+
+/* Text */
+body.dark-mode p {
+  color: #cbd5e1 !important;
+}
+body.dark-mode .text-muted {
+  color: #64748b !important;
+}
+body.dark-mode .fw-semibold {
+  color: #e2e8f0 !important;
+}
+
+/* Summary box */
+body.dark-mode .summary-box {
+  background-color: #1e293b !important;
+}
+body.dark-mode .summary-box p {
+  color: #cbd5e1 !important;
+}
+
+/* Skill sections */
+body.dark-mode .skill-section {
+  background-color: #1e293b !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4) !important;
+}
+body.dark-mode .skill-section h3 {
+  color: #f1f5f9 !important;
+}
+
+/* Badges */
+body.dark-mode .badge {
+  background-color: #334155 !important;
+  color: #e2e8f0 !important;
+  border-color: #475569 !important;
+}
+body.dark-mode .badge:hover {
+  background-color: #3b82f6 !important;
+  color: white !important;
+}
+
+/* Buttons */
+body.dark-mode .btn-outline-dark {
+  color: #e2e8f0 !important;
+  border-color: #475569 !important;
+}
+body.dark-mode .btn-outline-dark:hover {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Borders */
+body.dark-mode .border-bottom,
+body.dark-mode .border-top {
+  border-color: #334155 !important;
+}
+body.dark-mode hr {
+  border-color: #334155 !important;
+}
+
+/* Footer */
+body.dark-mode footer {
+  background-color: #020617 !important;
+}
+
+/* Progress bars */
+body.dark-mode .progress {
+  background-color: #334155 !important;
+}
+
+/* Links */
+body.dark-mode a:not(.btn):not(.nav-link):not(.navbar-brand) {
+  color: #60a5fa !important;
+}

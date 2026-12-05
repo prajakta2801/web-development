@@ -1,8 +1,7 @@
 // Main JavaScript Module - ES6+
-// Creative Component: Enhanced Smooth Scroll with Progress Indicator
 
 // ===================================
-// Smooth Scroll Progress Indicator (Creative Component)
+// Smooth Scroll Progress Indicator
 // ===================================
 class ScrollProgressIndicator {
   constructor() {
@@ -12,7 +11,6 @@ class ScrollProgressIndicator {
   }
 
   createProgressBar() {
-    // Create progress bar element
     const progressBar = document.createElement('div');
     progressBar.id = 'scroll-progress';
     progressBar.style.cssText = `
@@ -39,7 +37,6 @@ class ScrollProgressIndicator {
   }
 
   setupNavHighlight() {
-    // Highlight navigation based on scroll position
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
 
@@ -47,7 +44,6 @@ class ScrollProgressIndicator {
       let current = '';
       sections.forEach(section => {
         const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
         if (window.scrollY >= sectionTop - 200) {
           current = section.getAttribute('id');
         }
@@ -100,7 +96,6 @@ function initScrollAnimations() {
     });
   }, observerOptions);
 
-  // Observe all cards and sections
   const elements = document.querySelectorAll(
     '.edu-card, .achievement-card, .project-card, .timeline-item, .skill-category'
   );
@@ -118,6 +113,7 @@ function initScrollAnimations() {
 // ===================================
 function initNavbarScroll() {
   const navbar = document.querySelector('.navbar');
+  if (!navbar) return;
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
@@ -129,23 +125,31 @@ function initNavbarScroll() {
 }
 
 // ===================================
+// Dark Mode Toggle
+function initDarkMode() {
+  const btn = document.getElementById('darkModeBtn');
+  if (!btn) return;
+
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    if (document.body.classList.contains('dark-mode')) {
+      btn.textContent = 'Light Mode';
+    } 
+    else {
+      btn.textContent = 'Dark Mode';
+    }
+  });
+}
+
+// ===================================
 // Initialize All Features
 // ===================================
 document.addEventListener('DOMContentLoaded', () => {
-  // Initialize scroll progress indicator (Creative Component)
   new ScrollProgressIndicator();
-
-  // Initialize smooth scrolling
   initSmoothScroll();
-
-  // Initialize scroll animations
   initScrollAnimations();
-
-  // Initialize navbar scroll effect
   initNavbarScroll();
+  initDarkMode();
 
   console.log('Portfolio initialized successfully!');
 });
-
-// Export for use in other modules
-export { ScrollProgressIndicator, initSmoothScroll, initScrollAnimations };
