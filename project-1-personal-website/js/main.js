@@ -131,18 +131,16 @@ function initDarkMode() {
   if (!btn) return;
 
   // Check localStorage for dark mode preference, default to true
-  const isDarkMode = localStorage.getItem('darkMode') !== 'false';
+  const darkModePref = localStorage.getItem('darkMode');
+  const isDarkMode = darkModePref === null ? true : darkModePref === 'true';
 
   if (isDarkMode) {
     document.body.classList.add('dark-mode');
+    localStorage.setItem('darkMode', 'true');
     btn.textContent = '☀️';
-    btn.style.background = '#f1f5f9';
-    btn.style.color = '#0f172a';
   } else {
     document.body.classList.remove('dark-mode');
     btn.textContent = '🌙';
-    btn.style.background = '#1e293b';
-    btn.style.color = '#f1f5f9';
   }
 
   btn.addEventListener('click', () => {
@@ -152,16 +150,8 @@ function initDarkMode() {
     // Save preference to localStorage
     localStorage.setItem('darkMode', isNowDark ? 'true' : 'false');
 
-    if (isNowDark) {
-      btn.textContent = '☀️';
-      btn.style.background = '#f1f5f9';
-      btn.style.color = '#0f172a';
-    }
-    else {
-      btn.textContent = '🌙';
-      btn.style.background = '#1e293b';
-      btn.style.color = '#f1f5f9';
-    }
+    // Update emoji only
+    btn.textContent = isNowDark ? '☀️' : '🌙';
   });
 }
 

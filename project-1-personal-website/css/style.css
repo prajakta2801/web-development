@@ -456,19 +456,44 @@ body.dark-mode .section-header p {
   color: #94a3b8 !important;
 }
 
-/* Floating Dark Mode Button */
-#darkModeBtn {
-  background: #1e293b !important;
-  color: #f1f5f9 !important;
-  transition: all 0.3s ease !important;
+/* Floating Dark Mode Toggle Button */
+.dark-mode-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+  line-height: 1;
+  padding: 0;
 }
 
-#darkModeBtn:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.25) !important;
+.dark-mode-toggle:hover {
+  transform: scale(1.15) rotate(20deg);
+  box-shadow: 0 12px 32px rgba(102, 126, 234, 0.6);
 }
 
-body.dark-mode #darkModeBtn {
-  background: #f1f5f9 !important;
-  color: #0f172a !important;
+.dark-mode-toggle:active {
+  transform: scale(0.95);
+}
+
+body.dark-mode .dark-mode-toggle {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  box-shadow: 0 8px 24px rgba(241, 245, 249, 0.4);
+  color: #0f172a;
+}
+
+body.dark-mode .dark-mode-toggle:hover {
+  transform: scale(1.15) rotate(-20deg);
+  box-shadow: 0 12px 32px rgba(241, 245, 249, 0.6);
 }
