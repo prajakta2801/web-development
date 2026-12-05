@@ -130,13 +130,37 @@ function initDarkMode() {
   const btn = document.getElementById('darkModeBtn');
   if (!btn) return;
 
+  // Check localStorage for dark mode preference, default to true
+  const isDarkMode = localStorage.getItem('darkMode') !== 'false';
+
+  if (isDarkMode) {
+    document.body.classList.add('dark-mode');
+    btn.textContent = '☀️';
+    btn.style.background = '#f1f5f9';
+    btn.style.color = '#0f172a';
+  } else {
+    document.body.classList.remove('dark-mode');
+    btn.textContent = '🌙';
+    btn.style.background = '#1e293b';
+    btn.style.color = '#f1f5f9';
+  }
+
   btn.addEventListener('click', () => {
     document.body.classList.toggle('dark-mode');
-    if (document.body.classList.contains('dark-mode')) {
-      btn.textContent = 'Light Mode';
-    } 
+    const isNowDark = document.body.classList.contains('dark-mode');
+
+    // Save preference to localStorage
+    localStorage.setItem('darkMode', isNowDark ? 'true' : 'false');
+
+    if (isNowDark) {
+      btn.textContent = '☀️';
+      btn.style.background = '#f1f5f9';
+      btn.style.color = '#0f172a';
+    }
     else {
-      btn.textContent = 'Dark Mode';
+      btn.textContent = '🌙';
+      btn.style.background = '#1e293b';
+      btn.style.color = '#f1f5f9';
     }
   });
 }

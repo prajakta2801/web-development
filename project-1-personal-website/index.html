@@ -21,7 +21,7 @@
     />
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body>
+  <body class="dark-mode">
     <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top border-bottom">
       <div class="container">
         <a class="navbar-brand fw-bold" href="index.html">Prajakta Avachat's Portfolio</a>
@@ -36,13 +36,8 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="experience.html">Experience</a></li>
-            <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
-            <li class="nav-item">
-              <a class="nav-link" href="certifications.html">Certifications</a>
-            </li>
+            <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
           </ul>
-          <button id="darkModeBtn" class="btn btn-outline-secondary btn-sm ms-3">Dark Mode</button>
         </div>
       </div>
     </nav>
@@ -429,6 +424,24 @@
         </div>
       </div>
     </section>
+
+    <!-- Floating Dark Mode Toggle -->
+    <button id="darkModeBtn" class="btn btn-dark" style="
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+      border: none;
+      transition: all 0.3s ease;
+    " title="Toggle Dark Mode">🌙</button>
 
     <footer class="bg-dark text-white py-4">
       <div class="container text-center">

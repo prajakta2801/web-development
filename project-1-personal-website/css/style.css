@@ -1,8 +1,24 @@
-/* Custom CSS - Using Bootstrap as base */
+/* Custom CSS - Modern Design */
+
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --primary-light: #818cf8;
+  --secondary: #ec4899;
+  --accent: #06b6d4;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --dark: #0f172a;
+  --light: #f8fafc;
+  --muted: #64748b;
+}
 
 body {
   font-family: 'Inter', sans-serif;
   padding-top: 56px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  color: #1e293b;
 }
 
 .hero-section {
@@ -10,74 +26,113 @@ body {
   display: flex;
   align-items: center;
   padding: 4rem 0;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
 }
 
 .navbar {
   backdrop-filter: blur(10px);
-  background-color: rgba(255, 255, 255, 0.95);
+  background-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
 }
 
 .navbar-brand {
-  color: #0f172a;
-  font-weight: 600;
+  color: var(--dark);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .nav-link {
-  color: #64748b;
+  color: var(--muted);
   font-weight: 500;
   position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link:after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
 }
 
 .nav-link.active {
-  color: #3b82f6;
+  color: var(--primary);
 }
 
 .nav-link:hover {
-  color: #3b82f6;
+  color: var(--primary);
 }
 
 .btn-primary {
-  background-color: #3b82f6;
-  border-color: #3b82f6;
-}
-
-.btn-primary:hover {
-  background-color: #2563eb;
-  border-color: #2563eb;
-}
-
-.card:hover {
-  transform: translateY(-4px);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border: none;
+  font-weight: 600;
   transition: all 0.3s ease;
 }
 
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+}
+
+.card {
+  border: none;
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
 .badge {
-  font-weight: 500;
-  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+  color: var(--primary);
+  border: 1px solid rgba(99, 102, 241, 0.2);
 }
 
 .badge:hover {
-  background-color: #3b82f6;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
   color: white;
-  cursor: pointer;
+  transform: scale(1.05);
 }
 
 h2 {
-  font-weight: 700;
-  color: #0f172a;
+  font-weight: 800;
+  color: var(--dark);
   position: relative;
   display: inline-block;
+  font-size: 2.5rem;
 }
 
 h2::after {
   content: '';
   position: absolute;
-  bottom: -8px;
+  bottom: -12px;
   left: 50%;
   transform: translateX(-50%);
-  width: 60px;
-  height: 3px;
-  background-color: #3b82f6;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+  border-radius: 2px;
 }
 
 .text-center h2 {
@@ -86,6 +141,11 @@ h2::after {
 
 .text-center h2::after {
   left: 50%;
+}
+
+h3 {
+  color: var(--dark);
+  font-weight: 700;
 }
 
 /* Quote Banner */
@@ -111,6 +171,15 @@ h2::after {
 .quote-banner .container {
   position: relative;
   z-index: 1;
+}
+
+.quote-banner h3 {
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.quote-banner p {
+  color: rgba(255, 255, 255, 0.9) !important;
 }
 
 /* Summary Box */
@@ -280,4 +349,126 @@ body.dark-mode .progress {
 /* Links */
 body.dark-mode a:not(.btn):not(.nav-link):not(.navbar-brand) {
   color: #60a5fa !important;
+}
+
+/* Additional dark mode fixes */
+body.dark-mode {
+  --primary: #818cf8 !important;
+  --secondary: #f472b6 !important;
+  --accent: #22d3ee !important;
+}
+
+body.dark-mode .role-title {
+  -webkit-text-fill-color: unset;
+  background: unset;
+  background-clip: unset;
+  color: #818cf8 !important;
+}
+
+body.dark-mode .company-name {
+  color: #22d3ee !important;
+}
+
+body.dark-mode .timeline-item::before {
+  background: linear-gradient(135deg, #818cf8 0%, #f472b6 100%) !important;
+  box-shadow: 0 0 0 3px #818cf8 !important;
+}
+
+body.dark-mode .timeline-item::after {
+  background: linear-gradient(180deg, #818cf8 0%, transparent 100%) !important;
+}
+
+body.dark-mode .skill-tag {
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.3) 0%, rgba(168, 85, 247, 0.3) 100%) !important;
+  color: #c7d2fe !important;
+  border-color: rgba(129, 140, 248, 0.5) !important;
+}
+
+body.dark-mode .badge {
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.3) 0%, rgba(168, 85, 247, 0.3) 100%) !important;
+  color: #c7d2fe !important;
+  border-color: rgba(129, 140, 248, 0.5) !important;
+}
+
+body.dark-mode .certification-card {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+body.dark-mode .certification-card h5 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .date-badge {
+  background: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode .achievement-badge {
+  background: rgba(245, 158, 11, 0.15) !important;
+}
+
+body.dark-mode .achievement-number {
+  -webkit-text-fill-color: unset;
+  background: unset;
+  background-clip: unset;
+  color: #fbbf24 !important;
+}
+
+body.dark-mode .portfolio-tab {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode .portfolio-tab.active {
+  background: linear-gradient(135deg, #818cf8 0%, #f472b6 100%) !important;
+  color: white !important;
+  border-color: transparent !important;
+}
+
+body.dark-mode .project-card {
+  border-left-color: #818cf8 !important;
+}
+
+body.dark-mode ul {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode ul li {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode h4,
+body.dark-mode h5 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .text-muted {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .text-primary {
+  color: #a5b4fc !important;
+}
+
+body.dark-mode .section-header p {
+  color: #94a3b8 !important;
+}
+
+/* Floating Dark Mode Button */
+#darkModeBtn {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  transition: all 0.3s ease !important;
+}
+
+#darkModeBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25) !important;
+}
+
+body.dark-mode #darkModeBtn {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
 }
