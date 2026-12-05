@@ -18,6 +18,70 @@
     />
     <link rel="stylesheet" href="css/style.css" />
     <style>
+      /* Animated Background */
+      @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(180deg); }
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 0.3; transform: scale(1); }
+        50% { opacity: 0.8; transform: scale(1.1); }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes countUp {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      .floating-orb {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, rgba(129, 140, 248, 0.3), rgba(99, 102, 241, 0.1));
+        animation: float 6s ease-in-out infinite;
+        filter: blur(40px);
+      }
+
+      .orb-1 { width: 300px; height: 300px; top: 10%; left: 5%; animation-delay: 0s; }
+      .orb-2 { width: 250px; height: 250px; top: 50%; right: 10%; animation-delay: 2s; background: radial-gradient(circle at 30% 30%, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0.05)); }
+      .orb-3 { width: 200px; height: 200px; bottom: 20%; left: 20%; animation-delay: 4s; background: radial-gradient(circle at 30% 30%, rgba(34, 211, 238, 0.2), rgba(34, 211, 238, 0.05)); }
+
       .portfolio-tabs {
         display: flex;
         gap: 1rem;
@@ -132,7 +196,43 @@
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
+        animation: fadeInUp 0.8s ease;
       }
+
+      .achievement-badge {
+        animation: slideInLeft 0.6s ease;
+      }
+
+      .timeline-item {
+        animation: fadeInUp 0.8s ease backwards;
+      }
+
+      .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+      .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+      .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+      .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+
+      .project-card {
+        animation: fadeInUp 0.8s ease backwards;
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+
+      .project-card:nth-child(1) { animation-delay: 0.1s; }
+      .project-card:nth-child(2) { animation-delay: 0.2s; }
+      .project-card:nth-child(3) { animation-delay: 0.3s; }
+      .project-card:nth-child(4) { animation-delay: 0.4s; }
+
+      .project-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        border-left-width: 6px !important;
+      }
+
+      .certification-card {
+        animation: fadeInUp 0.8s ease backwards;
+      }
+
+      .certification-card:nth-child(1) { animation-delay: 0.1s; }
+      .certification-card:nth-child(2) { animation-delay: 0.2s; }
 
       .skill-tag {
         display: inline-block;
@@ -195,6 +295,13 @@
     </style>
   </head>
   <body class="dark-mode">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+      <div class="floating-orb orb-1"></div>
+      <div class="floating-orb orb-2"></div>
+      <div class="floating-orb orb-3"></div>
+    </div>
+
     <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top border-bottom">
       <div class="container">
         <a class="navbar-brand fw-bold" href="index.html">Prajakta Avachat</a>
@@ -566,6 +673,97 @@
         document.getElementById(tabName).classList.add('active');
         event.target.classList.add('active');
       }
+
+      // Animated Counters
+      function animateCounters() {
+        const counters = document.querySelectorAll('.achievement-number');
+
+        counters.forEach(counter => {
+          const target = parseInt(counter.textContent);
+          if (isNaN(target)) return;
+
+          let current = 0;
+          const increment = target / 50;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              counter.textContent = target + (counter.textContent.includes('%') ? '%' : counter.textContent.includes('×') ? '×' : '');
+              clearInterval(timer);
+            } else {
+              counter.textContent = Math.floor(current) + (counter.textContent.includes('%') ? '%' : counter.textContent.includes('×') ? '×' : '');
+            }
+          }, 30);
+        });
+      }
+
+      // Intersection Observer for scroll animations
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if (entry.target.classList.contains('achievement-number')) {
+              animateCounters();
+              observer.unobserve(entry.target);
+            }
+          }
+        });
+      }, { threshold: 0.5 });
+
+      document.querySelectorAll('.achievement-number').forEach(el => observer.observe(el));
+
+      // Animated background particles (bonus)
+      function createParticles() {
+        const canvas = document.createElement('canvas');
+        canvas.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;';
+        document.body.appendChild(canvas);
+
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 50;
+
+        for (let i = 0; i < particleCount; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 1,
+            vy: (Math.random() - 0.5) * 1,
+            size: Math.random() * 2 + 1,
+            opacity: Math.random() * 0.5 + 0.2
+          });
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = 'rgba(129, 140, 248, 0.5)';
+
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0) p.x = canvas.width;
+            if (p.x > canvas.width) p.x = 0;
+            if (p.y < 0) p.y = canvas.height;
+            if (p.y > canvas.height) p.y = 0;
+
+            ctx.globalAlpha = p.opacity;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          });
+
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        });
+      }
+
+      createParticles();
     </script>
   </body>
 </html>
