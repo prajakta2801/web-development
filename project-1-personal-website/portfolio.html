@@ -115,6 +115,8 @@
 
       .portfolio-section {
         display: none;
+        padding: 2rem 0;
+        margin: 0;
       }
 
       .portfolio-section.active {
@@ -136,7 +138,7 @@
       .timeline-item {
         position: relative;
         padding-left: 2rem;
-        margin-bottom: 2rem;
+        margin-bottom: 1rem;
       }
 
       .timeline-item::before {
@@ -260,8 +262,8 @@
       }
 
       .section-header {
-        margin-top: 3rem;
-        margin-bottom: 2rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
         text-align: center;
       }
 
@@ -322,16 +324,16 @@
       </div>
     </nav>
 
-    <section class="py-5 bg-light mt-5">
+    <section style="padding: 0.25rem 0; margin-top: 0; background: transparent;">
       <div class="container">
-        <h1 class="display-4 fw-bold text-center mb-3">My Portfolio</h1>
-        <p class="text-center text-muted lead">Experience, Projects & Achievements</p>
+        <h1 style="font-size: 2.2rem; font-weight: 700; text-align: center; margin-bottom: 0; padding: 0;">Experience</h1>
+        <p class="text-center text-muted" style="font-size: 0.85rem; margin: 0.1rem 0 0 0; padding: 0;">Experience, Projects & Achievements</p>
       </div>
     </section>
 
-    <section class="py-5">
+    <section style="padding: 0.5rem 0; margin: 0; margin-bottom: 0;">
       <div class="container">
-        <div class="portfolio-tabs">
+        <div class="portfolio-tabs" style="margin-bottom: 1rem;">
           <button class="portfolio-tab active" onclick="showTab('experience')">💼 Experience</button>
           <button class="portfolio-tab" onclick="showTab('projects')">🚀 Projects</button>
           <button class="portfolio-tab" onclick="showTab('certifications')">🏆 Certifications</button>
@@ -341,13 +343,13 @@
         <div id="experience" class="portfolio-section active">
           <div class="section-header">
             <h3>Professional Journey</h3>
-            <p class="text-muted">3+ years of impactful experience in data engineering and product operations</p>
+            <p class="text-muted">3+ years across data engineering, AI, product operations, software QA, and software development</p>
           </div>
 
           <!-- Data Engineering Intern - Dell -->
           <div class="timeline-item">
-            <div class="card border-0 shadow-sm mb-4">
-              <div class="card-body p-4">
+            <div class="card border-0 shadow-sm mb-2">
+              <div class="card-body p-3">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                   <div>
                     <div class="role-title">Data Engineering Intern</div>
@@ -376,8 +378,8 @@
 
           <!-- Product Operations Intern - PTC -->
           <div class="timeline-item">
-            <div class="card border-0 shadow-sm mb-4">
-              <div class="card-body p-4">
+            <div class="card border-0 shadow-sm mb-2">
+              <div class="card-body p-3">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                   <div>
                     <div class="role-title">Product Operations & BI Intern</div>
@@ -406,8 +408,8 @@
 
           <!-- Analyst - PTC -->
           <div class="timeline-item">
-            <div class="card border-0 shadow-sm mb-4">
-              <div class="card-body p-4">
+            <div class="card border-0 shadow-sm mb-2">
+              <div class="card-body p-3">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                   <div>
                     <div class="role-title">Analyst</div>
@@ -440,8 +442,8 @@
 
           <!-- Web Development Intern - PCET -->
           <div class="timeline-item">
-            <div class="card border-0 shadow-sm mb-4">
-              <div class="card-body p-4">
+            <div class="card border-0 shadow-sm mb-2">
+              <div class="card-body p-3">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                   <div>
                     <div class="role-title">Web Development Intern</div>
@@ -624,7 +626,7 @@
           </div>
 
           <h4 class="mt-5 mb-4 fw-bold">📄 Publications & IP</h4>
-          <div class="row g-4">
+          <div class="row g-2">
             <div class="col-md-6">
               <div class="certification-card h-100">
                 <div class="mb-3 fs-1">📄</div>
@@ -651,7 +653,7 @@
     <!-- Floating Dark Mode Toggle -->
     <button id="darkModeBtn" class="dark-mode-toggle" title="Toggle Dark Mode">☀️</button>
 
-    <footer class="bg-dark text-white py-4 mt-5">
+    <footer class="bg-dark text-white py-2" style="margin-top: 0;">
       <div class="container text-center">
         <p class="mb-0">&copy; Prajakta Avachat. All rights reserved.</p>
       </div>
